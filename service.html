@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réservation de services</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+    h1 { text-align: center; color: darkblue; }
+    .service { background: white; padding: 15px; margin: 10px; border-radius: 10px; box-shadow: 0 2px 5px gray; }
+    button { background: darkblue; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px; }
+    button:hover { background: navy; }
+    form { background: white; padding: 20px; margin-top: 20px; border-radius: 10px; display: none; }
+    input, select { width: 100%; padding: 10px; margin: 5px 0; border-radius: 5px; border: 1px solid #ccc; }
+    #confirmation { margin-top: 20px; color: green; font-weight: bold; display: none; }
+  </style>
+</head>
+<body>
+
+  <h1>Réservation de Services</h1>
+
+  <div class="service">
+    <h2>Sécurité</h2>
+    <p>Service de surveillance et sécurité.</p>
+    <button onclick="ouvrirFormulaire('Sécurité')">Réserver</button>
+  </div>
+
+  <div class="service">
+    <h2>Nettoyage</h2>
+    <p>Service de nettoyage complet.</p>
+    <button onclick="ouvrirFormulaire('Nettoyage')">Réserver</button>
+  </div>
+
+  <div class="service">
+    <h2>Réparation</h2>
+    <p>Service de réparation (électricité, plomberie...).</p>
+    <button onclick="ouvrirFormulaire('Réparation')">Réserver</button>
+  </div>
+
+  <!-- Formulaire -->
+  <form id="formReservation" onsubmit="envoyerReservation(event)">
+    <h2>Formulaire de Réservation</h2>
+    <input type="text" id="nom" placeholder="Votre nom" required>
+    <input type="tel" id="telephone" placeholder="Votre téléphone" required>
+    <input type="date" id="date" required>
+    <input type="text" id="serviceChoisi" readonly>
+    <button type="submit">Envoyer</button>
+  </form>
+
+  <!-- Confirmation -->
+  <p id="confirmation">✅ Merci ! Votre réservation a été envoyée.</p>
+
+  <script>
+    function ouvrirFormulaire(service) {
+      document.getElementById("formReservation").style.display = "block";
+      document.getElementById("serviceChoisi").value = service;
+    }
+
+    function envoyerReservation(event) {
+      event.preventDefault();
+      document.getElementById("formReservation").style.display = "none";
+      document.getElementById("confirmation").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
